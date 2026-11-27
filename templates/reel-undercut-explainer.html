@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Archivo;src:url(../fonts/fontsource-variable-archivo-5.3.0/package/files/archivo-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal}
+@font-face{font-family:Archivo;src:url(../fonts/fontsource-variable-archivo-5.3.0/package/files/archivo-latin-standard-italic.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:italic}
+@font-face{font-family:'DM Mono';src:url(../fonts/fontsource-dm-mono-5.3.0/package/files/dm-mono-latin-500-normal.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0}
+body{background:#888}
+#v{width:1080px;height:1920px;background:#fff;position:relative;overflow:hidden;font-family:Archivo;color:#0B1F4D}
+.stripes i{position:absolute;top:-80px;bottom:-80px;transform:skewX(-6deg)}
+.lbl{position:absolute;left:96px;top:250px;font-family:'DM Mono';font-weight:500;font-size:34px;letter-spacing:.14em;text-transform:uppercase;color:#1F6FB8}
+.h{position:absolute;left:96px;top:320px;width:max-content;max-width:none;font-weight:900;font-style:italic;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;font-size:120px}
+.sub{position:absolute;left:96px;width:700px;font-size:50px;line-height:1.25;font-weight:600}
+.track{position:absolute;left:96px;width:680px;height:14px;background:#EEF2F7;border-radius:7px}
+.pit{position:absolute;left:96px;width:680px;height:0;border-top:6px dashed #C9D4E3}
+.car{position:absolute;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Mono';font-weight:500;font-size:38px;color:#fff;transform:translate(-50%,-50%)}
+.tag{position:absolute;font-family:'DM Mono';font-weight:500;font-size:28px;letter-spacing:.1em;text-transform:uppercase;color:#4A5A78;transform:translateX(-50%);white-space:nowrap}
+.gap{position:absolute;left:96px;font-family:'DM Mono';font-weight:500;font-size:150px;font-variant-numeric:tabular-nums;line-height:1}
+.gapl{position:absolute;left:96px;font-family:'DM Mono';font-size:34px;letter-spacing:.12em;text-transform:uppercase;color:#4A5A78}
+.sig{position:absolute;left:96px;bottom:430px;display:flex;align-items:center;gap:22px;font-weight:900;font-style:italic;font-stretch:125%;font-size:56px;text-transform:uppercase}
+.sig small{font-family:'DM Mono';font-style:normal;font-weight:500;font-size:24px;letter-spacing:.3em;color:#1F6FB8;display:block;line-height:1;margin-bottom:6px}
+.url{position:absolute;left:96px;font-family:'DM Mono';font-weight:500;font-size:60px;color:#1F6FB8}
+</style></head><body>
+<div id="v"></div>
+<script>
+const V=document.getElementById('v');
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+const fade=(t,a,b,c,d)=>Math.min(seg(t,a,b), d===undefined?1:1-seg(t,c,d));
+const MARK=`<svg width="96" height="96" viewBox="0 0 64 64"><path d="M6 22 H38" stroke="#3FA9F5" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="40" cy="22" r="5.5" fill="#3FA9F5"/><path d="M6 22 C18 22 20 46 32 46 S46 22 56 22" stroke="#0B1F4D" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="57" cy="22" r="6" fill="#0B1F4D"/></svg>`;
+function o(op,dy=0){return `opacity:${op};transform:translateY(${(1-op)*dy}px)`}
+window.render=function(t){
+  let h='<div class="stripes"><i style="right:30px;width:96px;background:#0B1F4D"></i><i style="right:146px;width:32px;background:#3FA9F5"></i></div>';
+  // scene times
+  const S1=[0,3.2], S2=[3.2,6.4], S3=[6.4,9.6], S4=[9.6,14.2], S5=[14.2,16.4], S6=[16.4,19.5];
+  // labels & headlines
+  const scenes=[
+   [S1,'Think like a strategist','How to<br>pass<br>without<br>passing'],
+   [S2,'Step 1 · The setup','Stuck<br>behind'],
+   [S3,'Step 2 · The move','Pit first'],
+   [S4,'Step 3 · The math','Win it on<br>the<br>stopwatch'],
+   [S5,'Step 4 · The result','No<br>overtake<br>needed'],
+  ];
+  for(const [[a,b],l,hd] of scenes){
+    const op=a===0?fade(t,-1,-.5,b-.3,b):fade(t,a,a+.35,b-.3,b); if(op<=0)continue;
+    const fs = 130;
+    h+=`<div class="lbl" style="${o(op,20)}">${l}</div><div class="h" style="font-size:${fs}px;${o(op,40)}">${hd}</div>`;
+  }
+  // subs
+  const subs=[
+   [S1,'The undercut, in 15 seconds.',740],
+   [S2,'Car B is 2 seconds behind Car A. Too far back to pass.',600],
+   [S3,'B stops early for new tyres. Fresh rubber is faster.',600],
+   [S4,'Say B gains 1.5 seconds a lap while A stays out.',600],
+   [S5,'A pits. B is already past.',600],
+  ];
+  for(const [[a,b],s,y] of subs){const op=a===0?fade(t,-1,-.5,b-.3,b):fade(t,a+.25,a+.6,b-.3,b); if(op<=0)continue; h+=`<div class="sub auto" style="top:${y}px;${o(op,20)}">${s}</div>`}
+  // track diagram, visible S1..S5
+  const dop=fade(t,-1,-.5,S5[1]-.3,S5[1]);
+  if(dop>0){
+    const TY=1000, PY=1130; // track y, pit lane y
+    const X=p=>96+p*680;
+    h+=`<div class="track" style="top:${TY-7}px;opacity:${dop}"></div>`;
+    const pitOp=dop*fade(t,S3[0],S3[0]+.4);
+    h+=`<div class="pit" style="top:${PY}px;opacity:${pitOp}"></div><div class="tag" style="left:${X(.12)}px;top:${PY+22}px;opacity:${pitOp};transform:none">Pit lane</div>`;
+    // car A position: idle wobble, stays; in S5 dips into pit and rejoins behind B
+    let ax=.82, ay=TY, bx=.60, by=TY;
+    // S1: cars drive in
+    const intro=seg(t,0.1,1.2); ax=.20+.62*intro; bx=.02+.58*intro;
+    // S3: B dives into pit lane and back out further behind
+    if(t>=S3[0]){const p=seg(t,S3[0]+.3,S3[1]-.4); bx=.60-.35*p; by=TY+(PY-TY)*Math.sin(Math.PI*clamp(p*1.0))*1;
+      if(p>=1)by=TY;}
+    // S4: B closes up from .30 toward A
+    if(t>=S4[0]){const p=seg(t,S4[0]+.3,S4[1]-.3); bx=.25+.47*p; by=TY;}
+    // S5: A pits, rejoins behind B
+    if(t>=S5[0]){const p=seg(t,S5[0]+.1,S5[1]-.5); ax=.82-.22*p; ay=TY+(PY-TY)*Math.sin(Math.PI*p); bx=.72+.08*p;}
+    h+=`<div class="car" style="left:${X(ax)}px;top:${ay}px;background:#0B1F4D;opacity:${dop}">A</div>`;
+    h+=`<div class="car" style="left:${X(bx)}px;top:${by}px;background:#3FA9F5;opacity:${dop}">B</div>`;
+    // tyre tags in S3/S4
+    const tg=dop*fade(t,S3[0]+1.2,S3[0]+1.6,S4[1]-.3,S4[1]);
+    if(tg>0){h+=`<div class="tag" style="left:${X(ax)}px;top:${TY+60}px;opacity:${tg}">Old tyres</div><div class="tag" style="left:${X(bx)}px;top:${TY-110}px;opacity:${tg}">New tyres</div>`}
+    // gap readout S2..S4
+    const gop=dop*fade(t,S2[0]+.3,S2[0]+.7,S5[1]-.3,S5[1]);
+    if(gop>0){
+      let g=2.0, lab='gap, B behind A';
+      if(t>=S4[0]){const p=clamp((t-(S4[0]+.6))/3.4); g=2.0-3.0*p; }
+      if(t>=S5[0]) g=-1.0;
+      const txt = g>-0.05? Math.abs(g).toFixed(1)+'s' : '+'+(-g).toFixed(1)+'s';
+      if(g<=-0.05) lab='B ahead when A rejoins';
+      else if(t>=S4[0]) lab='gap once both have stopped';
+      h+=`<div class="gap" style="top:1300px;opacity:${gop};color:${g<=-0.05?'#1F6FB8':'#0B1F4D'}">${txt}</div><div class="gapl" style="top:1470px;opacity:${gop}">${lab}</div>`;
+    }
+  }
+  // final card
+  const fo=fade(t,S6[0],S6[0]+.4);
+  if(fo>0){
+    h+=`<div class="lbl" style="${o(fo,20)}">Think like a strategist</div>`;
+    h+=`<div class="h" style="font-size:130px;${o(fo,40)}">Decide<br>with data,<br>not spoilers</div>`;
+    h+=`<div class="sub" style="top:720px;${o(fade(t,S6[0]+.3,S6[0]+.7),20)}">Every Grand Prix rated Must Watch, Worth It or Snoozer. We never tell you who won.</div>`;
+    h+=`<div class="url" style="top:1150px;${o(fade(t,S6[0]+.6,S6[0]+1),20)}">raceundercut.com</div>`;
+    h+=`<div class="sig" style="opacity:${fade(t,S6[0]+.8,S6[0]+1.2)}">${MARK}<div><small>REPLAY</small>Undercut</div></div>`;
+  }
+  V.innerHTML=h;
+  // fit headlines to 740px and place subs under them
+  let bottom=0;
+  V.querySelectorAll('.h').forEach(el=>{let fs=parseFloat(el.style.fontSize)||120; while(el.offsetWidth>740&&fs>60){fs-=2;el.style.fontSize=fs+'px';} bottom=Math.max(bottom,el.offsetTop+el.offsetHeight);});
+  V.querySelectorAll('.sub').forEach(el=>{ if(bottom) el.style.top=(bottom+50)+'px';});
+};
+render(0);
+</script></body></html>
