@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Archivo;src:url(../fonts/fontsource-variable-archivo-5.3.0/package/files/archivo-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal}
+@font-face{font-family:Archivo;src:url(../fonts/fontsource-variable-archivo-5.3.0/package/files/archivo-latin-standard-italic.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:italic}
+@font-face{font-family:'DM Mono';src:url(../fonts/fontsource-dm-mono-5.3.0/package/files/dm-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:'DM Mono';src:url(../fonts/fontsource-dm-mono-5.3.0/package/files/dm-mono-latin-400-normal.woff2);font-weight:400}
+:root{--navy:#0B1F4D;--sky:#3FA9F5;--sky-ink:#1F6FB8;--muted:#4A5A78;--line:#DCE3EE;--row:#F3F6FA}
+*{box-sizing:border-box;margin:0}
+body{background:#888}
+.s{width:1080px;height:1350px;background:#fff;color:var(--navy);display:flex;position:relative;overflow:hidden;font-family:Archivo}
+.main{flex:1;display:flex;flex-direction:column;padding:96px 0 84px 96px;min-width:0}
+.stripes{width:190px;flex:none;position:relative;overflow:hidden}
+.stripes i{position:absolute;top:-60px;bottom:-60px;transform:skewX(-6deg)}
+.lbl{font-family:'DM Mono';font-weight:500;font-size:28px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-ink)}
+.h{font-weight:900;font-style:italic;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;margin-top:36px}
+.h1{font-size:118px}.h2{font-size:84px}
+.p{font-size:40px;line-height:1.3;font-weight:500;color:var(--navy);margin-top:44px;max-width:740px}
+.p b{font-weight:800}
+.mut{color:var(--muted)}
+.body{flex:1;display:flex;flex-direction:column}
+.sig{display:flex;align-items:center;justify-content:space-between;padding-right:40px}
+.sig .m{display:flex;align-items:center;gap:18px;font-weight:900;font-style:italic;font-stretch:125%;font-size:34px;text-transform:uppercase}
+.sig small{font-family:'DM Mono';font-style:normal;font-weight:500;font-size:18px;letter-spacing:.3em;color:var(--sky-ink);display:block;line-height:1}
+.sig .n{font-family:'DM Mono';font-size:26px;color:var(--muted);letter-spacing:.1em}
+/* track diagram */
+.track{margin-top:60px;display:flex;flex-direction:column;gap:34px;max-width:780px}
+.lane{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:24px}
+.lane .who{font-family:'DM Mono';font-weight:500;font-size:28px;letter-spacing:.1em;text-transform:uppercase}
+.road{height:16px;background:var(--row);border-radius:8px;position:relative}
+.car{position:absolute;top:50%;width:56px;height:56px;border-radius:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-family:'DM Mono';font-weight:500;font-size:24px;color:#fff}
+.a{background:var(--navy)}.b{background:var(--sky)}
+.tag{position:absolute;top:44px;transform:translateX(-50%);font-family:'DM Mono';font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.gap{margin-top:70px;display:flex;gap:28px;align-items:baseline}
+.gap b{font-family:'DM Mono';font-weight:500;font-size:96px;font-variant-numeric:tabular-nums}
+.gap span{font-family:'DM Mono';font-size:28px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.math{margin-top:50px;font-family:'DM Mono';font-size:36px;line-height:1.7;border-left:10px solid var(--sky);background:var(--row);padding:26px 36px;max-width:780px}
+.math .r{display:flex;justify-content:space-between}
+.math .t{border-top:2px solid var(--line);margin-top:10px;padding-top:10px;font-weight:500}
+.list{margin-top:50px;display:flex;flex-direction:column;gap:34px;max-width:760px}
+.list div{font-size:42px;line-height:1.25;font-weight:500;padding-left:34px;border-left:8px solid var(--navy)}
+.list div b{font-weight:800;font-stretch:110%;text-transform:uppercase;display:block;font-size:34px;margin-bottom:6px}
+.url{margin-top:56px;font-family:'DM Mono';font-weight:500;font-size:46px;color:var(--sky-ink)}
+</style></head><body><section class="s" id="s1"><div class="main"><div class="lbl">Race day survival guide</div>
+<div class="body"><div class="h h1" style="margin-top:110px;font-size:104px">Watching<br>later?<br>Read this<br>first</div>
+<div class="p">A few habits that get you through race day without seeing the result.</div></div><div class="sig"><div class="m"><svg width="64" height="64" viewBox="0 0 64 64"><path d="M6 22 H38" stroke="#3FA9F5" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="40" cy="22" r="5.5" fill="#3FA9F5"/><path d="M6 22 C18 22 20 46 32 46 S46 22 56 22" stroke="#0B1F4D" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="57" cy="22" r="6" fill="#0B1F4D"/></svg><div><small>REPLAY</small>Undercut</div></div><div class="n">SAVE IT →</div></div></div><div class="stripes"><i style="right:30px;width:80px;background:#0B1F4D"></i><i style="right:126px;width:28px;background:#3FA9F5"></i></div></section>
+<section class="s" id="s2"><div class="main"><div class="lbl">01 · Phones</div>
+<div class="body"><div class="h h2">Silence the apps that know</div><div class="list"><div><b>F1 app</b>Turn race notifications off. Its spoiler mode helps, but alerts can still slip through.</div><div><b>News and sports apps</b>Switch off sports alerts and lock screen widgets until you've watched.</div></div></div><div class="sig"><div class="m"><div><small>REPLAY</small>Undercut</div></div><div class="n">2 / 6</div></div></div><div class="stripes"><i style="right:30px;width:80px;background:#0B1F4D"></i><i style="right:126px;width:28px;background:#3FA9F5"></i></div></section>
+<section class="s" id="s3"><div class="main"><div class="lbl">02 · TV</div>
+<div class="body"><div class="h h2">Start from the beginning</div><div class="list"><div><b>Apple TV</b>Turn off live scores in the app settings, and pick the replay, not the live feed, if you start late.</div><div><b>Recordings</b>Go straight to the recording. Skip the home screen and its headlines.</div></div></div><div class="sig"><div class="m"><div><small>REPLAY</small>Undercut</div></div><div class="n">3 / 6</div></div></div><div class="stripes"><i style="right:30px;width:80px;background:#0B1F4D"></i><i style="right:126px;width:28px;background:#3FA9F5"></i></div></section>
+<section class="s" id="s4"><div class="main"><div class="lbl">03 · Social</div>
+<div class="body"><div class="h h2">Know where results live</div><div class="list"><div><b>Reddit and X</b>Race threads hit the front page within minutes. Stay off until you've watched.</div><div><b>YouTube</b>Don't open the home feed or search. Thumbnails give it away.</div></div></div><div class="sig"><div class="m"><div><small>REPLAY</small>Undercut</div></div><div class="n">4 / 6</div></div></div><div class="stripes"><i style="right:30px;width:80px;background:#0B1F4D"></i><i style="right:126px;width:28px;background:#3FA9F5"></i></div></section>
+<section class="s" id="s5"><div class="main"><div class="lbl">04 · People</div>
+<div class="body"><div class="h h2">Handle the humans</div><div class="list"><div><b>Group chats</b>Mute them for the afternoon.</div><div><b>Friends</b>Say it early: "I'm watching it tonight." Most people respect it.</div></div></div><div class="sig"><div class="m"><div><small>REPLAY</small>Undercut</div></div><div class="n">5 / 6</div></div></div><div class="stripes"><i style="right:30px;width:80px;background:#0B1F4D"></i><i style="right:126px;width:28px;background:#3FA9F5"></i></div></section>
+<section class="s" id="s6"><div class="main"><div class="lbl">05 · The last question</div>
+<div class="body"><div class="h h1" style="margin-top:60px;font-size:96px">Is it even<br>worth the<br>full replay?</div>
+<div class="p">Check raceundercut.com. Every Grand Prix rated Must Watch, Worth It or Snoozer. We never tell you who won.</div>
+<div class="url">raceundercut.com</div>
+<div class="p mut" style="font-size:32px;margin-top:40px">Send this to the friend who always gets spoiled.</div></div><div class="sig"><div class="m"><svg width="64" height="64" viewBox="0 0 64 64"><path d="M6 22 H38" stroke="#3FA9F5" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="40" cy="22" r="5.5" fill="#3FA9F5"/><path d="M6 22 C18 22 20 46 32 46 S46 22 56 22" stroke="#0B1F4D" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="57" cy="22" r="6" fill="#0B1F4D"/></svg><div><small>REPLAY</small>Undercut</div></div><div class="n">6 / 6</div></div></div><div class="stripes"><i style="right:30px;width:80px;background:#0B1F4D"></i><i style="right:126px;width:28px;background:#3FA9F5"></i></div></section></body></html>
