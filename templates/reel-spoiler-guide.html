@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Archivo;src:url(../fonts/fontsource-variable-archivo-5.3.0/package/files/archivo-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal}
+@font-face{font-family:Archivo;src:url(../fonts/fontsource-variable-archivo-5.3.0/package/files/archivo-latin-standard-italic.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:italic}
+@font-face{font-family:'DM Mono';src:url(../fonts/fontsource-dm-mono-5.3.0/package/files/dm-mono-latin-500-normal.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0}
+body{background:#888}
+#v{width:1080px;height:1920px;background:#fff;position:relative;overflow:hidden;font-family:Archivo;color:#0B1F4D}
+.stripes i{position:absolute;top:-80px;bottom:-80px;transform:skewX(-6deg)}
+.lbl{position:absolute;left:96px;top:250px;font-family:'DM Mono';font-weight:500;font-size:34px;letter-spacing:.14em;text-transform:uppercase;color:#1F6FB8}
+.h{position:absolute;left:96px;top:320px;width:max-content;max-width:none;font-weight:900;font-style:italic;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;font-size:120px}
+.sub{position:absolute;left:96px;width:700px;font-size:50px;line-height:1.25;font-weight:600}
+.track{position:absolute;left:96px;width:680px;height:14px;background:#EEF2F7;border-radius:7px}
+.pit{position:absolute;left:96px;width:680px;height:0;border-top:6px dashed #C9D4E3}
+.car{position:absolute;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Mono';font-weight:500;font-size:38px;color:#fff;transform:translate(-50%,-50%)}
+.tag{position:absolute;font-family:'DM Mono';font-weight:500;font-size:28px;letter-spacing:.1em;text-transform:uppercase;color:#4A5A78;transform:translateX(-50%);white-space:nowrap}
+.gap{position:absolute;left:96px;font-family:'DM Mono';font-weight:500;font-size:150px;font-variant-numeric:tabular-nums;line-height:1}
+.gapl{position:absolute;left:96px;font-family:'DM Mono';font-size:34px;letter-spacing:.12em;text-transform:uppercase;color:#4A5A78}
+.sig{position:absolute;left:96px;bottom:430px;display:flex;align-items:center;gap:22px;font-weight:900;font-style:italic;font-stretch:125%;font-size:56px;text-transform:uppercase}
+.sig small{font-family:'DM Mono';font-style:normal;font-weight:500;font-size:24px;letter-spacing:.3em;color:#1F6FB8;display:block;line-height:1;margin-bottom:6px}
+.url{position:absolute;left:96px;font-family:'DM Mono';font-weight:500;font-size:60px;color:#1F6FB8}
+.num{position:absolute;left:96px;font-family:'DM Mono';font-weight:500;font-size:220px;line-height:1;color:#3FA9F5}
+.dots{position:absolute;left:96px;display:flex;gap:18px}.dots i{width:64px;height:12px;border-radius:6px;background:#DCE3EE}.dots i.on{background:#0B1F4D}
+</style></head><body>
+<div id="v"></div>
+<script>
+const V=document.getElementById('v');
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+const fade=(t,a,b,c,d)=>Math.min(seg(t,a,b), d===undefined?1:1-seg(t,c,d));
+const MARK=`<svg width="96" height="96" viewBox="0 0 64 64"><path d="M6 22 H38" stroke="#3FA9F5" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="40" cy="22" r="5.5" fill="#3FA9F5"/><path d="M6 22 C18 22 20 46 32 46 S46 22 56 22" stroke="#0B1F4D" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="57" cy="22" r="6" fill="#0B1F4D"/></svg>`;
+function o(op,dy=0){return `opacity:${op};transform:translateY(${(1-op)*dy}px)`}
+const SC=[
+ [0,3.4,'Abu Dhabi GP · Sunday','Watching<br>it later?','5 ways to dodge spoilers until you do.',0],
+ [3.4,6.8,'01 · Phones','Silence<br>the apps<br>that know','Turn off F1 app and sports alerts. Lock screen widgets too.',1],
+ [6.8,10.2,'02 · TV','Start from<br>the<br>beginning','Open the recording or replay directly. Skip the home screen headlines.',2],
+ [10.2,13.6,'03 · Social','Stay off<br>the feeds','Reddit, X and YouTube thumbnails give it away within minutes.',3],
+ [13.6,17.0,'04 · People','Handle<br>the<br>humans','Mute the group chats. Tell friends early: "I\'m watching it tonight."',4],
+];
+const END=17.0, DUR=22;
+window.render=function(t){
+  let h='<div class="stripes"><i style="right:30px;width:96px;background:#0B1F4D"></i><i style="right:146px;width:32px;background:#3FA9F5"></i></div>';
+  for(const [a,b,l,hd,s,n] of SC){
+    const op=a===0?fade(t,-1,-.5,b-.3,b):fade(t,a,a+.35,b-.3,b); if(op<=0)continue;
+    const sop=a===0?op:Math.min(op,fade(t,a+.25,a+.6));
+    h+=`<div class="lbl" style="${o(op,20)}">${l}</div><div class="h" style="font-size:130px;${o(op,40)}">${hd}</div><div class="sub" style="${o(sop,20)}">${s}</div>`;
+    if(n>0){
+      h+=`<div class="num" style="top:1250px;${o(op,30)}">0${n}</div>`;
+      h+=`<div class="dots" style="top:1500px;opacity:${op}">${[1,2,3,4,5].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</div>`;
+    } else {
+      h+=`<div class="sig" style="opacity:${op}">${MARK}<div><small>REPLAY</small>Undercut</div></div>`;
+    }
+  }
+  const fo=fade(t,END,END+.4);
+  if(fo>0){
+    h+=`<div class="lbl" style="${o(fo,20)}">05 · The last question</div>`;
+    h+=`<div class="h" style="font-size:130px;${o(fo,40)}">Is it worth<br>the full<br>replay?</div>`;
+    h+=`<div class="sub" style="${o(fade(t,END+.3,END+.7),20)}">Our spoiler-free verdict lands about 3 hours after lights out. Must Watch, Worth It or Snoozer. Never who won.</div>`;
+    h+=`<div class="url" style="top:1260px;${o(fade(t,END+.6,END+1),20)}">raceundercut.com</div>`;
+    h+=`<div class="sig" style="opacity:${fade(t,END+.8,END+1.2)}">${MARK}<div><small>REPLAY</small>Undercut</div></div>`;
+  }
+  V.innerHTML=h;
+  let bottom=0;
+  V.querySelectorAll('.h').forEach(el=>{let fs=parseFloat(el.style.fontSize)||120; while(el.offsetWidth>740&&fs>60){fs-=2;el.style.fontSize=fs+'px';} bottom=Math.max(bottom,el.offsetTop+el.offsetHeight);});
+  V.querySelectorAll('.sub').forEach(el=>{ if(bottom) el.style.top=(bottom+50)+'px';});
+};
+render(0);
+</script></body></html>
