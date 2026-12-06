@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Archivo;src:url(../fonts/fontsource-variable-archivo-5.3.0/package/files/archivo-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal}
+@font-face{font-family:Archivo;src:url(../fonts/fontsource-variable-archivo-5.3.0/package/files/archivo-latin-standard-italic.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:italic}
+@font-face{font-family:'DM Mono';src:url(../fonts/fontsource-dm-mono-5.3.0/package/files/dm-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:'DM Mono';src:url(../fonts/fontsource-dm-mono-5.3.0/package/files/dm-mono-latin-400-normal.woff2);font-weight:400}
+
+*{box-sizing:border-box;margin:0}body{background:#888}
+#v{width:1080px;height:1920px;background:#fff;position:relative;overflow:hidden;font-family:Archivo;color:#0B1F4D}
+.st i{position:absolute;top:-120px;bottom:-120px;transform:skewX(-6deg)}
+.col{position:absolute;left:96px;top:220px;width:744px;display:flex;flex-direction:column;align-items:flex-start}
+.lb{font-family:'DM Mono';font-weight:500;font-size:38px;letter-spacing:.14em;text-transform:uppercase;color:#1F6FB8;white-space:nowrap;margin-bottom:22px}
+.L{width:max-content;font-weight:900;font-style:italic;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;white-space:nowrap}
+.M{width:max-content;font-family:'DM Mono';font-weight:500;line-height:.95;white-space:nowrap}
+.sub{width:744px;font-size:56px;line-height:1.18;font-weight:700}
+.wipe{position:absolute;top:-200px;bottom:-200px;transform:skewX(-12deg)}
+.cover{width:744px;height:140px;background:#0B1F4D;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-family:'DM Mono';font-weight:500;font-size:44px;letter-spacing:.14em;text-transform:uppercase;color:#3FA9F5}
+</style></head><body><div style="position:absolute;left:-9999px;font-family:Archivo;font-style:italic;font-weight:900;font-stretch:125%">PRELOAD</div><div style="position:absolute;left:-9999px;font-family:DM Mono;font-weight:500">0</div><div id="v"></div><script>
+const V=document.getElementById('v');
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pop=(t,a,d=.18)=>back((t-a)/d);
+const MARK=`<svg width="110" height="110" viewBox="0 0 64 64"><path d="M6 22 H38" stroke="#3FA9F5" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="40" cy="22" r="5.5" fill="#3FA9F5"/><path d="M6 22 C18 22 20 46 32 46 S46 22 56 22" stroke="#0B1F4D" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="57" cy="22" r="6" fill="#0B1F4D"/></svg>`;
+const STRIPES=()=>`<div class="st"><i style="right:30px;width:96px;background:#0B1F4D"></i><i style="right:146px;width:32px;background:#3FA9F5"></i></div>`;
+const COL=c=>`<div class="col">${c}</div>`;
+const LB=(s,c='#1F6FB8')=>`<div class="lb" style="color:${c}">${s}</div>`;
+// big headline lines; slide in from left after t0 (null = static)
+const LN=(arr,size,t,t0,st='')=>arr.map((l,i)=>{const dx=t0==null?0:(1-eo((t-t0-i*.07)/.28))*-140;return `<div class="L" data-fit="744" style="font-size:${size}px;transform:translateX(${dx}px);${st}">${l}</div>`}).join('');
+const MN=(s,size,st='')=>`<div class="M" data-fit="744" style="font-size:${size}px;${st}">${s}</div>`;
+const GAP=px=>`<div style="height:${px}px"></div>`;
+const LOGO=op=>`<div style="display:flex;align-items:center;gap:26px;opacity:${op}">${MARK}<div class="L" style="font-size:72px"><div style="font-family:'DM Mono';font-style:normal;font-size:28px;letter-spacing:.3em;color:#1F6FB8;line-height:1;margin-bottom:8px">REPLAY</div>Undercut</div></div>`;
+function fitAll(){V.querySelectorAll('[data-fit]').forEach(e=>{const w=+e.dataset.fit;const ow=e.offsetWidth;if(ow>w){const fs=parseFloat(e.style.fontSize);e.style.fontSize=(fs*w/ow)+'px'}})}
+function wipe(t,c){const p=(t-(c-.2))/.4; if(p<=0||p>=1) return '';const x=-1900+p*3300;
+ return `<div class="wipe" style="left:${x}px;width:1500px;background:#0B1F4D"></div><div class="wipe" style="left:${x+1540}px;width:120px;background:#3FA9F5"></div><div class="wipe" style="left:${x-170}px;width:70px;background:#3FA9F5"></div>`}
+function trk(T,w,h,col,sw,under,prog=1,car=false){if(!T)return '';const p=6,vw=T.w+2*p,vh=T.h+2*p,sc=Math.min(w/vw,h/vh);
+ let s=`<svg width="${vw*sc}" height="${vh*sc}" viewBox="-${p} -${p} ${vw} ${vh}" style="display:block;overflow:visible">`;
+ if(under) s+=`<path d="${T.d}" fill="none" stroke="#E3E8F0" stroke-width="${sw*2.2}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+ if(prog>0) s+=`<path d="${T.d}" ${prog<1?`pathLength="1" stroke-dasharray="${prog} 2"`:''} fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+ if(car){const pt=carPt(T,prog);s+=`<circle cx="${pt.x}" cy="${pt.y}" r="${Math.max(T.w,T.h)*0.03}" fill="#0B1F4D" stroke="#fff" stroke-width="4" vector-effect="non-scaling-stroke"/>`}
+ return s+'</svg>'}
+const _P={};function carPt(T,f){if(!_P[T.d]){const S=document.createElementNS('http://www.w3.org/2000/svg','svg');S.style.cssText='position:absolute;left:-9999px';const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',T.d);S.appendChild(p);document.body.appendChild(S);_P[T.d]=[p,p.getTotalLength()]}const [p,L]=_P[T.d];return p.getPointAtLength(L*clamp(f))}
+
+const T={"d": "M17.9 56.4 L19.2 56.3 L21.0 56.1 L23.0 55.8 L24.6 55.7 L26.4 55.5 L29.2 55.1 L31.6 54.9 L34.2 54.6 L35.4 54.5 L36.9 54.1 L38.0 53.1 L38.4 51.9 L38.5 51.1 L38.5 49.9 L38.3 48.5 L37.9 46.2 L37.6 45.0 L37.0 42.8 L36.4 41.1 L35.2 39.1 L33.5 38.0 L31.4 37.3 L30.0 36.8 L27.8 35.8 L26.5 34.3 L25.4 31.5 L25.4 29.3 L25.9 26.5 L26.1 24.9 L26.5 22.8 L26.9 20.3 L26.9 18.1 L27.0 16.6 L26.9 13.6 L26.8 11.9 L26.6 9.7 L26.5 8.0 L26.3 6.1 L26.2 4.6 L26.0 3.4 L25.4 1.5 L24.8 0.7 L24.2 0.2 L22.9 0.1 L22.0 0.6 L21.2 1.7 L20.8 2.7 L20.4 3.7 L20.0 5.1 L19.4 7.1 L18.7 9.1 L18.2 10.7 L17.6 12.7 L17.0 14.3 L16.1 17.0 L15.5 18.7 L14.4 21.7 L13.9 23.3 L12.8 26.3 L10.2 33.7 L9.5 35.8 L8.9 37.5 L8.1 39.8 L7.5 41.6 L6.5 44.5 L5.2 48.1 L4.2 50.9 L3.3 53.2 L2.4 55.8 L1.7 57.6 L1.0 59.5 L0.5 61.1 L0.1 62.5 L0.0 63.3 L0.0 64.1 L0.2 64.9 L0.5 65.3 L1.0 65.5 L1.8 65.3 L2.5 65.2 L3.0 65.2 L3.6 65.5 L4.1 66.2 L4.4 67.0 L4.7 68.1 L5.0 69.4 L5.3 70.3 L5.7 71.6 L6.6 73.7 L7.6 75.6 L9.3 77.9 L10.8 79.4 L12.2 80.7 L15.6 83.5 L17.6 85.2 L19.7 87.0 L22.2 89.1 L23.8 90.5 L25.6 91.9 L28.0 93.5 L29.7 94.6 L32.4 96.0 L34.4 96.9 L36.8 97.9 L39.5 99.0 L42.2 99.9 L43.2 100.0 L45.7 98.8 L46.4 97.7 L46.7 96.6 L46.6 95.4 L46.3 94.4 L45.6 93.2 L44.9 92.3 L43.9 91.5 L42.7 91.1 L40.4 90.9 L38.6 90.5 L36.3 90.3 L34.8 90.2 L32.2 90.0 L29.7 89.5 L27.8 88.7 L26.3 87.7 L24.2 86.0 L23.1 84.6 L22.5 83.0 L22.2 81.5 L22.0 80.4 L22.0 79.5 L22.1 78.3 L22.3 77.8 L23.2 77.0 L23.9 76.9 L24.6 77.0 L25.4 77.0 L26.2 77.0 L27.1 76.7 L27.8 76.2 L28.8 75.0 L29.0 73.9 L29.0 73.0 L28.9 71.5 L28.4 70.3 L28.0 69.9 L27.0 69.2 L26.1 68.9 L24.3 68.9 L22.3 69.2 L20.7 69.4 L19.4 69.6 L16.9 70.0 L13.8 70.3 L12.4 70.0 L10.5 68.9 L8.5 66.0 L7.6 64.5 L6.9 62.9 L6.5 61.8 L6.3 59.1 L6.6 58.2 L7.4 57.5 L8.7 57.2 L9.7 57.1 L10.7 57.0 L12.2 56.9 L14.5 56.8 L15.9 56.7 Z", "w": 46.7, "h": 100.0}, P=[3.0, 3.5, 7.0, 3.5, 0.0, 0.0, 0.0, 9.0, 7.0, 4.0, 1.0, 7.0, 1.0, 3.0, 4.0, 1.0, 1.0, 4.0, 4.5, 1.0, 1.0, 0.0, 0.0, 2.0, 8.0, 5.0, 11.0, 5.0, 10.0], MX=Math.max(...P), VC='#0F7A37', SCORE=57, LAPS=58, TIER='Worth It';
+const W=[1.9, 4.3, 6.9, 8.7];
+window.DUR=11.0;
+window.render=function(t){
+ let c='', bg='#fff';
+ if(t<W[0]){
+  const pr=eo((t-.12)/1.6);
+  c=LB('Abu Dhabi GP · 2026 finale')+LN(['Skip it','or watch','it?'],230,t,null)+GAP(40)
+   +`<div class="cover" style="transform:scale(${1+.025*Math.sin(t*10)*clamp(t-.3)})"><span>Our verdict</span><span>&#8595;</span></div>`
+   +`<div style="align-self:center;margin-top:50px">${trk(T,700,640,'#3FA9F5',16,true,pr,true)}</div>`;
+ } else if(t<2.5){
+  bg=VC; const k=.55+.45*pop(t,W[0],.2);
+  c=LB('Our verdict','#fff')+GAP(260)+`<div style="transform:scale(${k});transform-origin:left center">${LN(TIER.split(' '),360,t,null,'color:#fff')}</div>`;
+ } else if(t<W[1]){
+  const n=Math.round(SCORE*eo((t-2.55)/.85)); const bump=t>3.45?1+.07*(1-clamp((t-3.45)/.25)):1;
+  c=LB('Our verdict')+LN([TIER],230,t,null,`color:${VC}`)+GAP(30)
+   +`<div style="display:flex;align-items:flex-end;gap:16px;transform:scale(${bump});transform-origin:left bottom">${MN(n,420,`color:${VC}`)}<div class="M" style="font-size:80px;color:#4A5A78;padding-bottom:34px">/100</div></div>`
+   +`<div style="align-self:flex-end;margin-top:20px">${trk(T,420,420,VC,12,true)}</div>`;
+ } else if(t<W[2]){
+  const g=(t-(W[1]+.15))/.9; const bw=744/P.length; let b='';
+  P.forEach((v,i)=>{const gi=clamp(g*P.length*1.3-i);const late=i>=P.length-5;const pulse=late&&g>1.1?1+.08*Math.sin((t-W[1])*14):1;const hg=Math.max(4,v/MX*560)*eo(gi)*pulse;
+   b+=`<div style="position:absolute;left:${i*bw}px;bottom:0;width:${bw-6}px;height:${hg}px;background:${late?'#0B1F4D':'#3FA9F5'}"></div>`});
+  c=LB('Race shape')+LN(['Big','finish'],300,t,W[1])+GAP(60)
+   +`<div style="position:relative;width:744px;height:600px;border-bottom:8px solid #0B1F4D">${b}</div>`
+   +`<div style="display:flex;justify-content:space-between;width:744px;margin-top:14px;font-family:'DM Mono';font-size:30px;letter-spacing:.08em;color:#4A5A78"><span>LAP 1</span><span>LAP ${LAPS}</span></div>`
+   +GAP(30)+`<div class="sub" style="opacity:${eo((t-5.2)/.3)}">The last 10 laps are the busiest of the race.</div>`;
+ } else if(t<W[3]){
+  c=LB('Rewatch advice')+LN(['Full','replay'],330,t,W[2])+GAP(50)
+   +`<div class="sub" style="font-size:70px;opacity:${eo((t-W[2]-.35)/.3)}">Watch the whole thing. No laps to skip.</div>`
+   +`<div style="align-self:center;margin-top:60px;opacity:${eo((t-W[2]-.2)/.3)}">${trk(T,600,520,'#0B1F4D',12,true)}</div>`;
+ } else {
+  const k=W[3];
+  c=LB('Every Grand Prix')+LN(['Rated,','spoiler-','free'],230,t,k)+GAP(50)
+   +MN('raceundercut.com',100,`color:#1F6FB8;opacity:${eo((t-k-.3)/.3)}`)+GAP(40)
+   +`<div class="sub" style="opacity:${eo((t-k-.6)/.3)}">Send this to the friend who hasn't watched yet.</div>`+GAP(110)+LOGO(eo((t-k-.8)/.3));
+ }
+ let w='';W.forEach(x=>w+=wipe(t,x));
+ V.style.background=bg; V.innerHTML=STRIPES()+COL(c)+w; fitAll();
+};
+</script></body></html>
