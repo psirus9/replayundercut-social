@@ -1,0 +1,148 @@
+{
+ "n": 23,
+ "split": {
+  "Must Watch": 6,
+  "Worth It": 11,
+  "Snoozer": 6
+ },
+ "ranking": [
+  [
+   1,
+   "Las Vegas Grand Prix",
+   "Must Watch",
+   100
+  ],
+  [
+   2,
+   "Bahrain Grand Prix in Malaysia",
+   "Must Watch",
+   98
+  ],
+  [
+   3,
+   "Azerbaijan Grand Prix",
+   "Must Watch",
+   91
+  ],
+  [
+   4,
+   "Belgian Grand Prix",
+   "Must Watch",
+   87
+  ],
+  [
+   5,
+   "Italian Grand Prix",
+   "Must Watch",
+   83
+  ],
+  [
+   6,
+   "Japanese Grand Prix",
+   "Must Watch",
+   81
+  ],
+  [
+   7,
+   "Dutch Grand Prix",
+   "Worth It",
+   79
+  ],
+  [
+   8,
+   "Australian Grand Prix",
+   "Worth It",
+   77
+  ],
+  [
+   9,
+   "Canadian Grand Prix",
+   "Worth It",
+   74
+  ],
+  [
+   10,
+   "Chinese Grand Prix",
+   "Worth It",
+   72
+  ],
+  [
+   11,
+   "Miami Grand Prix",
+   "Worth It",
+   70
+  ],
+  [
+   12,
+   "British Grand Prix",
+   "Worth It",
+   68
+  ],
+  [
+   13,
+   "Mexico City Grand Prix",
+   "Worth It",
+   62
+  ],
+  [
+   14,
+   "Abu Dhabi Grand Prix",
+   "Worth It",
+   57
+  ],
+  [
+   15,
+   "Monaco Grand Prix",
+   "Worth It",
+   49
+  ],
+  [
+   16,
+   "Brazilian Grand Prix",
+   "Worth It",
+   43
+  ],
+  [
+   17,
+   "Austrian Grand Prix",
+   "Worth It",
+   32
+  ],
+  [
+   18,
+   "Spanish Grand Prix",
+   "Snoozer",
+   19
+  ],
+  [
+   19,
+   "United States Grand Prix",
+   "Snoozer",
+   17
+  ],
+  [
+   20,
+   "Hungarian Grand Prix",
+   "Snoozer",
+   13
+  ],
+  [
+   21,
+   "Barcelona Grand Prix",
+   "Snoozer",
+   11
+  ],
+  [
+   22,
+   "Singapore Grand Prix",
+   "Snoozer",
+   4
+  ],
+  [
+   23,
+   "Qatar Grand Prix",
+   "Snoozer",
+   2
+  ]
+ ]
+}
